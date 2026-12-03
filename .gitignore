@@ -30,6 +30,11 @@ docs/memoria-proyecto.md
 docs/*borrador*ia*.md
 docs/auditorias/
 
+# --- README de perfil y sus recursos (no se publican en este repositorio) ---
+readme-pro.md
+assets/readme-pro/
+perfil-readme/
+
 # --- Memoria persistente del agente ---
 ContextoIA/
 
