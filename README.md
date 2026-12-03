@@ -4,6 +4,8 @@ Sitio web estático de carácter personal y profesional que documenta la constru
 
 **Sitio publicado:** [https://christiancomes.github.io/Portfolio/](https://christiancomes.github.io/Portfolio/)
 
+**Repositorio:** [https://github.com/christiancomes/Portfolio](https://github.com/christiancomes/Portfolio)
+
 ## Páginas principales
 
 - **Inicio (`index.html`):** presentación del proyecto, accesos directos a la última entrada del blog y resumen de las líneas de trabajo del homelab.
