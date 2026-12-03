@@ -1,105 +1,127 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Contacto con Christian Comes: motivos para escribir al responsable del sitio y estado del formulario de contacto.">
+        content="Contacto con Christian Comes: motivos para escribir al responsable del sitio y un formulario de contacto.">
     <meta name="author" content="Christian Comes">
     <meta property="og:title" content="Contacto">
-    <meta property="og:description" content="Contacto con Christian Comes: motivos para escribir al responsable del sitio y estado del formulario de contacto.">
+    <meta property="og:description"
+        content="Contacto con Christian Comes: motivos para escribir al responsable del sitio y un formulario de contacto.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:url" content="https://christiancomes.github.io/Portfolio/contacto.html">
     <meta property="og:image" content="https://christiancomes.github.io/Portfolio/img/ChristianComes.jpg">
     <title>Contacto</title>
-        <style>
-            /* Enlace «Saltar al contenido» (WCAG 2.4.1 Bloques de saltos):
-               oculto visualmente hasta que recibe el foco del teclado. */
-            .saltar-contenido {
-                position: absolute;
-                left: -10000px;
-            }
-            .saltar-contenido:focus {
-                position: fixed;
-                left: 0;
-                top: 0;
-                z-index: 1000;
-                padding: 0.75rem 1rem;
-                background: #fff;
-                color: #000;
-                border: 2px solid #000;
-                border-radius: 0 0 0.25rem 0;
-            }
-        </style>
-    </head>
+</head>
 
 <body>
-        <a class="saltar-contenido" href="#contacto">Saltar al contenido</a>
-<header>
+    <a href="#contacto">Saltar al contenido</a>
+    <header>
         <p>Christian Comes - Contacto</p>
-<nav aria-label="Navegación principal">
-  <a href="index.html">Inicio</a>
-  <a href="sobremi.html">Sobre mi</a>
-  <a href="contacto.html" aria-current="page">Contacto</a>
-  <a href="proyectos.html">Proyectos</a>
-  <a href="content/posts/nucster/inventario.html">Inventario</a>
-  <a href="cv-es.html">CV</a>
-</nav>
+        <nav aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="sobremi.html">Sobre mí</a>
+            <a href="contacto.html" aria-current="page">Contacto</a>
+            <a href="proyectos.html">Proyectos</a>
+            <a href="content/posts/nucster/inventario.html">Inventario de Nucster</a>
+            <a href="cv-es.html">CV</a>
+        </nav>
     </header>
-
     <main id="contacto">
-        <article id="contacto-01" data-estado="revision">
-            <header>
-                <h1>Contacto</h1>
-                <p>Esta página reúne los motivos y las vías para escribir al responsable del sitio, vamos a mí. No es un
-                    formulario (todavía): los formularios web forman parte de los contenidos del módulo que aún
-                    no se han visto, y esta página los incorporará cuando se estudien.</p>
-            </header>
+        <h1>Formulario de contacto</h1>
+        <p>No sería buen IT si no me gustase el buen café, mándame un mensaje y hablemos.</p>
+        <span id="form-help">Los campos marcados con * son obligatorios.</span>
 
-            <section aria-labelledby="estado-titulo">
-                <h2 id="estado-titulo">Estado de la página</h2>
-                <p><strong>En desarrollo.</strong> La versión completa incluirá un formulario de contacto con
-                    validación de campos y mensajes de confirmación, una vez que el módulo haya cubierto la
-                    práctica de formularios. Hasta entonces, el contenido de esta página se limita a los
-                    motivos de contacto indicados más abajo.</p>
-            </section>
+        <form method="post" action="gracias.html">
+            <fieldset>
+                <legend>Datos de contacto</legend>
 
-            <section aria-labelledby="motivos-titulo">
-                <h2 id="motivos-titulo">Motivos de contacto</h2>
-                <ul>
-                    <li><strong>Consultas sobre el proyecto:</strong> dudas o comentarios sobre la
-                        documentación del clúster Núcster y de este sitio.</li>
-                    <li><strong>Correcciones y mejoras:</strong> avisos de erratas, enlaces rotos o
-                        sugerencias de contenido; el sitio se documenta en público y las correcciones se
-                        agradecen.</li>
-                    <li><strong>Colaboración:</strong> propuestas relacionadas con homelab, virtualización o
-                        administración de sistemas.</li>
-                    <li><strong>Oportunidades profesionales:</strong> soporte de IT y administración de
-                        sistemas, el área en la que estoy certificando mi experiencia con el ciclo formativo.</li>
-                </ul>
-            </section>
-        </article>
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="100"
+                    aria-describedby="nombre-help">
+                <span id="nombre-help">Tu nombre completo.</span>
+
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required aria-describedby="email-help">
+                <span id="email-help">Formato: nombre@dominio. Es la vía de respuesta.</span>
+
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" pattern="^\+34 [0-9]{3} [0-9]{3} [0-9]{3}$"
+                    aria-describedby="telefono-help">
+                <span id="telefono-help">Opcional. Formato: +34 666 777 888.</span>
+
+                <label for="web">Web o perfil</label>
+                <input type="url" id="web" name="web" aria-describedby="web-help">
+                <span id="web-help">Opcional. Tu portfolio, LinkedIn o repositorio.</span>
+            </fieldset>
+            <fieldset>
+                <legend>Método preferido de respuesta *</legend>
+                <input type="radio" id="resp-email" name="respuesta" value="email" required>
+                <label for="resp-email">Email</label>
+                <input type="radio" id="resp-telefono" name="respuesta" value="telefono">
+                <label for="resp-telefono">Teléfono</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Detalles del mensaje</legend>
+
+                <label for="asunto">Asunto *</label>
+                <select id="asunto" name="asunto" required aria-describedby="asunto-help">
+                    <option value="">Elige un asunto</option>
+                    <option value="homelab">Consulta sobre el homelab Nucster</option>
+                    <option value="errata">Errata o enlace roto en el sitio</option>
+                    <option value="colaboracion">Colaboración</option>
+                    <option value="profesional">Oportunidad profesional</option>
+                </select>
+                <span id="asunto-help">Ayuda a clasificar y responder antes.</span>
+
+                <fieldset>
+                    <legend>¿Qué temas te interesan?</legend>
+                    <input type="checkbox" id="tema-cluster" name="temas" value="cluster">
+                    <label for="tema-cluster">Clúster y alta disponibilidad</label>
+                    <input type="checkbox" id="tema-redes" name="temas" value="redes">
+                    <label for="tema-redes">Redes y firewall</label>
+                    <input type="checkbox" id="tema-docs" name="temas" value="documentacion">
+                    <label for="tema-docs">Documentación técnica</label>
+                </fieldset>
+
+                <label for="mensaje">Mensaje *</label>
+                <textarea id="mensaje" name="mensaje" required minlength="140" maxlength="1000"
+                    aria-describedby="mensaje-help" rows="6"></textarea>
+                <span id="mensaje-help">Entre 140 y 1000 caracteres. Sé directo, que leo todo.</span>
+
+            </fieldset>
+
+            <fieldset>
+                <legend>Adjuntos y consentimientos</legend>
+
+                <label for="fecha">Indica tu fecha de nacimiento *</label>
+                <input type="date" id="fecha" name="fecha" required min="1937-11-17" max="2008-11-17"
+                    aria-describedby="fecha-help">
+                <span id="fecha-help">¿Cuál es tu fecha de nacimiento?</span>
+
+                <label for="adjunto">Adjunto</label>
+                <input type="file" id="adjunto" name="adjunto" accept=".pdf" aria-describedby="adjunto-help">
+                <span id="adjunto-help">Opcional. Solo PDF: CV, informe o ficha técnica.</span>
+
+                <input type="checkbox" id="privacidad" name="privacidad" required aria-describedby="privacidad-help">
+                <label for="privacidad">Acepto que mis datos se usen solo para responder a este contacto *</label>
+                <span id="privacidad-help">Obligatorio. Sin este consentimiento no hay envío.</span>
+
+                <input type="checkbox" id="copia" name="copia">
+                <label for="copia">Enviar copia del mensaje a mi email</label>
+            </fieldset>
+
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpiar</button>
+        </form>
     </main>
-
     <footer>
-    <p>Christian Comes · <time datetime="2026-10">octubre de 2026</time></p>
-    <figure itemscope itemtype="https://schema.org/ImageObject">
-        <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
-            <img itemprop="contentUrl" src="img/licencias/cc-by-nc-nd-88x31.png"
-                width="88" height="31"
-                alt="Licencia Creative Commons: atribución, no comercial y sin obras derivadas">
-        </a>
-        <meta itemprop="encodingFormat" content="image/png">
-        <meta itemprop="contentSize" content="1 KB">
-        <meta itemprop="width" content="88">
-        <meta itemprop="height" content="31">
-        <meta itemprop="creator" content="Creative Commons">
-        <meta itemprop="license" content="Sello oficial de Creative Commons (creativecommons.org)">
-        <figcaption>Salvo indicación contraria, este contenido se publica bajo licencia
-            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons
-            Atribución-NoComercial-SinDerivadas 4.0 Internacional</a>.</figcaption>
-    </figure>
+        <p>Christian Comes - octubre de 2026</p>
     </footer>
 </body>
+
 </html>

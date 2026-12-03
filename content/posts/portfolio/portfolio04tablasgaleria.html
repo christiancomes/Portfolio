@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Documentación de las prácticas de tablas y de galería multimedia: semántica de tablas, imágenes responsive con srcset, metadatos JSON-LD y licencias.">
+    <meta name="author" content="Christian Comes">
+    <meta property="og:title" content="Portfolio 04 - Tablas y galería">
+    <meta property="og:description" content="Semántica de tablas, imágenes responsive con srcset, metadatos JSON-LD y licencias: las dos prácticas del tema 3 contadas con sus capturas.">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:url" content="https://christiancomes.github.io/Portfolio/content/posts/portfolio/portfolio04tablasgaleria.html">
+    <meta property="og:image" content="https://christiancomes.github.io/Portfolio/img/portfolio04/w3c_tabla.jpg">
+    <title>Portfolio 04 - Tablas y galería</title>
+</head>
+
+<body>
+        <a href="#contenido">Saltar al contenido</a>
+<header>
+        <p>Portfolio 04 - Tablas y galería</p>
+<nav aria-label="Navegación principal">
+  <a href="../../../index.html">Inicio</a>
+  <a href="../../../sobremi.html">Sobre mí</a>
+  <a href="../../../contacto.html">Contacto</a>
+  <a href="../../../proyectos.html">Proyectos</a>
+  <a href="../nucster/inventario.html">Inventario de Nucster</a>
+  <a href="../../../cv-es.html">CV</a>
+</nav>
+    </header>
+    <main id="contenido">
+        <article id="portfolio04" data-estado="revision">
+            <header>
+                <h1>Portfolio 04 - Tablas y galería: datos que se leen y fotos que pesan poco</h1>
+                <p>El tema 3 trajo dos prácticas seguidas. La de tablas enseñaba a ordenar datos sin que
+                    la tabla sea un muro. La de galería pedía imágenes que se adapten a la pantalla,
+                    metadatos y licencias claras. Esto es lo que quedó de las dos.</p>
+            </header>
+
+            <section aria-labelledby="tablas">
+                <h2 id="tablas">1. Tablas: la diferencia entre una tabla y una rejilla de datos</h2>
+                <p>Una tabla de datos no es tres filas de cosas: es una estructura con cabecera y relación
+                    entre celdas. El inventario de Nucster lo enseña. Cada tabla del sitio lleva
+                    <code>caption</code>, cabecera en <code>thead</code>, celdas de encabezado con
+                    <code>scope</code> y datos en <code>tbody</code>.</p>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;Inventario de Nodos&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Nodo&lt;/th&gt;
+      &lt;th scope="col"&gt;Modelo&lt;/th&gt;
+      &lt;th scope="col"&gt;RAM&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;nucster10&lt;/th&gt;
+      &lt;td&gt;NUC6CAYH&lt;/td&gt;
+      &lt;td&gt;8 GB&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+                <p>El <code>scope</code> es lo que permite a un lector de pantalla anunciar «nucster10,
+                    modelo: NUC6CAYH» en lugar de leer números sueltos. La <code>caption</code> hace lo
+                    mismo para quien llega de golpe: dice de qué va la tabla antes de la primera celda.</p>
+                <p>El validador no da el visto bueno completo. Cero errores y cuatro avisos, todos en la
+                    misma etiqueta <code>table</code>: <code>border</code>, <code>cellpadding</code>,
+                    <code>cellspacing</code> y <code>width</code> son obsoletos desde HTML5. Servían para
+                    poner bordes, relleno y ancho sin hoja de estilos, y hoy su sitio es CSS. La
+                    estructura de la tabla, en cambio, no recibe ni una queja: <code>caption</code>,
+                    <code>thead</code>, <code>tbody</code> y <code>scope</code> están bien puestos.</p>
+                <p>La lección es incómoda con la regla de este sitio, que es no usar CSS: la tentación de
+                    maquillar la tabla con atributos de los años noventa sigue ahí, y el precio son cuatro
+                    avisos por tabla. Hoy <code>proyectos.html</code> e
+                    <code>content/posts/nucster/inventario.html</code> arrastran esos atributos. Quitarlos
+                    deja la tabla sin bordes, que es exactamente como se ve el resto del sitio.</p>
+                <figure>
+                    <img src="../../../img/portfolio04/w3c_tabla.jpg" width="720" height="416"
+                         alt="Informe del validador W3C de la página de tablas: cuatro avisos, uno por cada atributo de presentación obsoleto de la etiqueta table, y ningún error."
+                         srcset="../../../img/portfolio04/w3c_tabla-480w.jpg 480w, ../../../img/portfolio04/w3c_tabla-720w.jpg 720w, ../../../img/portfolio04/w3c_tabla-1080w.jpg 1080w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>El Nu Html Checker con la página de tablas: cero errores y cuatro avisos, todos
+                        por atributos de presentación obsoletos.</figcaption>
+                </figure>
+            </section>
+
+            <section aria-labelledby="galeria">
+                <h2 id="galeria">2. Galería: tres versiones de cada imagen y el navegador decide</h2>
+                <p>La práctica pedía imágenes que no arrastren 2 MB en un móvil. La solución no es un CSS
+                    mágico: son tres ficheros por imagen (480, 720 y 1080 píxeles de ancho) y un
+                    <code>srcset</code> que deja elegir al navegador según el ancho disponible y la
+                    densidad de pantalla.</p>
+<pre><code>&lt;img src="nodo-480w.jpg" alt="Pantalla de configuración de hardware de la VM100"
+     width="1817" height="734" loading="lazy"
+     srcset="nodo-480w.jpg 480w, nodo-720w.jpg 720w, nodo-1080w.jpg 1080w"
+     sizes="(max-width: 720px) 90vw, 500px"&gt;</code></pre>
+                <p>Dos detalles que costaron entender. El primero: el descriptor <code>Nw</code> describe
+                    el ancho del fichero, no el hueco del diseño; por eso una imagen original de 800
+                    píxeles se sirve como «1080w» sin inventar píxeles, porque no hay upscaling. El
+                    segundo: con <code>sizes</code> mal puesto el navegador elige a ciegas. Con
+                    <code>(max-width: 720px) 90vw, 500px</code> le digo que en móvil la imagen ocupa casi
+                    todo el ancho y en escritorio se queda en 500 píxeles.</p>
+                <figure>
+                    <img src="../../../img/portfolio04/devtools_480.jpg" width="720" height="438"
+                         alt="Panel de desarrollo del navegador con la galería simulando una pantalla de 375 píxeles de ancho; la pestaña Red muestra cuatro peticiones, todas a ficheros -480w."
+                         srcset="../../../img/portfolio04/devtools_480-480w.jpg 480w, ../../../img/portfolio04/devtools_480-720w.jpg 720w, ../../../img/portfolio04/devtools_480-1080w.jpg 1080w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>A 375 px de ancho, el navegador pide las cuatro variantes de 480 px y ninguna más: 95,55 KB, 27,93 KB, 71,32 KB y 30,55 KB.</figcaption>
+                </figure>
+            </section>
+
+            <section aria-labelledby="metadatos">
+                <h2 id="metadatos">3. Metadatos: decirle a la máquina lo que ya dice la página</h2>
+                <p>La galería llevaba un bloque JSON-LD con el tipo <code>ImageGallery</code>, el autor, la
+                    licencia y una lista <code>associatedMedia</code> con cada imagen, su ancho, su alto y su
+                    URL. No es decoración: los buscadores y los agregadores lo leen sin interpretar el texto
+                    visible. Abajo va resumido a lo esencial; el bloque completo tenía cuatro
+                    <code>ImageObject</code>.</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  "name": "Galería",
+  "author": { "@type": "Person", "name": "Christian Comes" },
+  "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+}</code></pre>
+                <p>La licencia va en dos sitios a propósito: el JSON-LD para el validador y un
+                    <code>figcaption</code> con el botón de Creative Commons para quien navega. Elegí
+                    <code>CC BY-NC-ND 4.0</code> para las capturas: se pueden compartir citando autoría, no
+                    se pueden vender ni modificar. El detalle de cada recurso está en
+                    <code>docs/licencia_recursos.md</code>.</p>
+                <figure>
+                    <img src="../../../img/portfolio04/schema_jsonld.jpg" width="720" height="438"
+                         alt="Validador de schema.org con el resultado de la galería: tipo ImageGallery reconocido y sin errores."
+                         srcset="../../../img/portfolio04/schema_jsonld-480w.jpg 480w, ../../../img/portfolio04/schema_jsonld-720w.jpg 720w, ../../../img/portfolio04/schema_jsonld-1080w.jpg 1080w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>El validador de schema.org reconoce el bloque JSON-LD de la galería.</figcaption>
+                </figure>
+            </section>
+
+            <section aria-labelledby="alt">
+                <h2 id="alt">4. El texto alternativo se escribe con la verdad</h2>
+                <p>Caí en la tentación de describir lo que me habría gustado ver: «servidor de altas
+                    prestaciones» donde la captura muestra un Celeron con 8 GB. Un <code>alt</code> que
+                    inventa hardware es peor que no tenerlo, porque da información falsa a quien no ve la
+                    imagen. La regla que aplico ahora: describir lo que está, sin adornos.</p>
+                <p>Prueba con las imágenes bloqueadas desde la pestaña Red de las herramientas: el texto se
+                    lee entero y los huecos muestran el <code>alt</code>, que es exactamente su trabajo. Sin CSS
+                    de por medio, porque este sitio sigue sin estilos externos.</p>
+                <figure>
+                    <img src="../../../img/portfolio04/sin_imagenes.jpg" width="720" height="438"
+                         alt="Página de la galería con las peticiones de imagen bloqueadas: en lugar de cada captura aparece su texto alternativo y el contenido sigue siendo legible."
+                         srcset="../../../img/portfolio04/sin_imagenes-480w.jpg 480w, ../../../img/portfolio04/sin_imagenes-720w.jpg 720w, ../../../img/portfolio04/sin_imagenes-1080w.jpg 1080w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>La prueba de fuego del alt: navegar con las imágenes bloqueadas desde el panel Red.</figcaption>
+                </figure>
+            </section>
+
+            <section aria-labelledby="retirada">
+                <h2 id="retirada">5. La galería ya no está, y me parece bien</h2>
+                <p>La página de galería era el entregable de la práctica, no una sección del sitio. Cuando
+                    llegó el momento de limpiar, la retiré junto a la de tablas: eran páginas de ejercicio y
+                    no aportaban nada al visitante. Las imágenes y sus variantes siguen en
+                    <code>assets/images/</code> por si vuelven en otra práctica. Lo aprendido se queda
+                    aplicado en las demás páginas: 51 de las 55 imágenes del sitio llevan
+                    <code>srcset</code> con dos o tres variantes, y las cuatro que no son el GIF animado del
+                    inicio y los tres botones de licencia, que no lo necesitan. Cada entrada con medios
+                    lleva su JSON-LD.</p>
+            </section>
+
+            <section aria-labelledby="serie">
+                <h2 id="serie">Serie: elaboración del sitio</h2>
+                <ul>
+                    <li><a href="portfolio01planificacion.html">Portfolio 01 - Planificación</a></li>
+                    <li><a href="portfolio02construccion.html">Portfolio 02 - Construcción</a></li>
+                    <li><a href="portfolio03validacion.html">Portfolio 03 - Validación y accesibilidad</a></li>
+                    <li><a href="portfolio04tablasgaleria.html" aria-current="page">Portfolio 04 - Tablas y galería (esta entrada)</a></li>
+                    <li><a href="portfolio05formularios.html">Portfolio 05 - Formularios</a></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+    <footer>
+        <p>Christian Comes - noviembre de 2026</p>
+    </footer>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Portfolio 04 - Tablas y galería: datos que se leen y fotos que pesan poco",
+      "url": "https://christiancomes.github.io/Portfolio/content/posts/portfolio/portfolio04tablasgaleria.html",
+      "inLanguage": "es-ES",
+      "author": { "@type": "Person", "name": "Christian Comes" },
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "associatedMedia": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio04/w3c_tabla.jpg",
+          "name": "Informe del validador W3C de la página de tablas, con cuatro avisos por atributos obsoletos y ningún error.",
+          "width": { "@type": "QuantitativeValue", "value": 1906, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 1100, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio04/devtools_480.jpg",
+          "name": "Panel de desarrollo con la galería a 375 px y cuatro peticiones a variantes de 480 px.",
+          "width": { "@type": "QuantitativeValue", "value": 1904, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 1159, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio04/schema_jsonld.jpg",
+          "name": "Validador de schema.org con el resultado de la galería.",
+          "width": { "@type": "QuantitativeValue", "value": 1904, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 1159, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio04/sin_imagenes.jpg",
+          "name": "Página de la galería con las peticiones de imagen bloqueadas.",
+          "width": { "@type": "QuantitativeValue", "value": 1904, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 1159, "unitText": "px" }
+        }
+      ]
+    }
+    </script>
+</body>
+</html>

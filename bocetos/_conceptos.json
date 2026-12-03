@@ -1,0 +1,38 @@
+[
+  {
+    "id": "01",
+    "nombre": "Bloque con muesca",
+    "tesis": "C sólida: cuadrado negro con una ranura abierta hacia la derecha.",
+    "veredicto": "La única que aguanta 16 px sin perder la forma. Es la más segura."
+  },
+  {
+    "id": "02",
+    "nombre": "Anillo con corte",
+    "tesis": "C como arco de trazo grueso, con el hueco hacia la derecha.",
+    "veredicto": "Legible a 16 px; el hueco se estrecha y tiende a cerrarse."
+  },
+  {
+    "id": "03",
+    "nombre": "Prompt de terminal",
+    "tesis": "Chevón «>» junto al bloque cursor sólido.",
+    "veredicto": "Habla de trabajo de terminal. A 16 px el chevón se afila, pero se sostiene."
+  },
+  {
+    "id": "04",
+    "nombre": "Ranura de rack",
+    "tesis": "Un bastidor 1U: caja, testigo de estado y rejilla de ventilación.",
+    "veredicto": "La más específica del homelab. A 16 px la rejilla se llena de moiré."
+  },
+  {
+    "id": "05",
+    "nombre": "Corchetes con bloque",
+    "tesis": "Menor y mayor envolviendo un cuadrado: «< ■ >», el signo del marcado.",
+    "veredicto": "Habla de HTML y de contenidos. A 16 px son tres piezas por 16 px."
+  },
+  {
+    "id": "06",
+    "nombre": "Doble C entrelazado",
+    "tesis": "Las iniciales Christian Comes como dos arcos que se pisan.",
+    "veredicto": "Es la marca de nombre, no la de favicon: a 16 px los dos arcos se funden."
+  }
+]

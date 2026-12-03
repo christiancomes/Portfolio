@@ -4,48 +4,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-          content="Portfolio y blog de Christian Comes: documentación del homelab Núcster (clúster Proxmox y Kubernetes) y proyectos de Lenguajes de Marcas.">
+          content="Portfolio y blog de Christian Comes: documentación del homelab Nucster (clúster Proxmox y Kubernetes) y proyectos de Lenguajes de Marcas.">
     <meta name="author" content="Christian Comes">
     <meta property="og:title" content="Inicio">
-    <meta property="og:description" content="Portfolio y blog de Christian Comes: documentación del homelab Núcster (clúster Proxmox y Kubernetes) y proyectos de Lenguajes de Marcas.">
+    <meta property="og:description" content="Portfolio y blog de Christian Comes: documentación del homelab Nucster (clúster Proxmox y Kubernetes) y proyectos de Lenguajes de Marcas.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:url" content="https://christiancomes.github.io/Portfolio/">
     <meta property="og:image" content="https://christiancomes.github.io/Portfolio/img/ChristianComes.jpg">
-    <title>Christian Comes - Inicio</title>
-          <style>
-            /* Enlace «Saltar al contenido» (WCAG 2.4.1 Bloques de saltos):
-               oculto visualmente hasta que recibe el foco del teclado. */
-            .saltar-contenido {
-                position: absolute;
-                left: -10000px;
-            }
-            .saltar-contenido:focus {
-                position: fixed;
-                left: 0;
-                top: 0;
-                z-index: 1000;
-                padding: 0.75rem 1rem;
-                background: #fff;
-                color: #000;
-                border: 2px solid #000;
-                border-radius: 0 0 0.25rem 0;
-            }
-            /* Imágenes responsivas: sin este límite el srcset no tiene efecto, porque la
-               imagen se dibuja a su anchura natural y desborda el viewport. */
-            img { max-width: 100%; height: auto; }
-</style>
+    <title>Inicio</title>
     </head>
   <body>
-        <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+        <a href="#contenido">Saltar al contenido</a>
 <header>
       <p>Christian Comes - Inicio</p>
 <nav aria-label="Navegación principal">
   <a href="index.html" aria-current="page">Inicio</a>
-  <a href="sobremi.html">Sobre mi</a>
+  <a href="sobremi.html">Sobre mí</a>
   <a href="contacto.html">Contacto</a>
   <a href="proyectos.html">Proyectos</a>
-  <a href="content/posts/nucster/inventario.html">Inventario</a>
+  <a href="content/posts/nucster/inventario.html">Inventario de Nucster</a>
   <a href="cv-es.html">CV</a>
 </nav>
     </header>
@@ -56,17 +34,11 @@
           <p> ¡Hola! Bienvenido a mi portfolio</p>
         </header>
         <figure itemscope itemtype="https://schema.org/ImageObject">
-          <img itemprop="contentUrl" src="img/forest-gump-wave.gif" width="450" height="225"
+          <img itemprop="contentUrl" src="img/forest-gump-wave.gif" width="498" height="249"
                alt="Forrest Gump saludando con la mano">
           <meta itemprop="encodingFormat" content="image/gif">
           <meta itemprop="contentSize" content="750 KB">
-          <meta itemprop="width" content="498">
-          <meta itemprop="height" content="249">
-          <meta itemprop="creator" content="Warner Bros. Pictures">
-          <meta itemprop="copyrightYear" content="1994">
-          <meta itemprop="copyrightHolder" content="Warner Bros. Pictures">
-          <meta itemprop="license" content="Material de terceros — Forrest Gump (1994, Warner Bros.) · uso ilustrativo">
-          <figcaption>El ser más amable del mundo te da la bienvenida a este sitio web.</figcaption>
+          <figcaption>El ser más amable del mundo te da la bienvenida a este sitio web.<br>GIF · 498×249 px · 750 KB.</figcaption>
         </figure>
         <section aria-labelledby="descripcion">
           <h2 id="descripcion">El Blog</h2>
@@ -86,17 +58,24 @@
         </section>
         <section aria-labelledby="entradasrecientes">
           <h2 id="entradasrecientes">Entradas Recientes</h2>
-          <p>Solo se enlaza la entrada más reciente de cada serie; el listado completo está en el
-            <a href="content/posts/indice_posts.html">índice de entradas</a>.</p>
           <ul>
             <li>
               <a href="proyectos.html#proyectoscatalogo">Proyectos</a>
             </li>
              <li>
-              <a href="content/posts/nucster/cluster03primerpfsense.html">Clúster 03 - El primer pfSense</a>
+              <a href="content/posts/nucster/cluster01elgermen.html">Clúster 01 - El germen</a>
             </li>
              <li>
-              <a href="content/posts/portfolio/portfolio03validacion.html">Portfolio 03 - Validación y accesibilidad</a>
+              <a href="content/posts/nucster/cluster02primerospasos.html">Clúster 02 - Primeros pasos</a>
+            </li>
+            <li>
+              <a href="content/posts/nucster/cluster03primerpfsense.html">Clúster 03 - El primer pfSense</a>
+            </li>
+            <li>
+              <a href="content/posts/portfolio/portfolio04tablasgaleria.html">Portfolio 04 - Tablas y galería</a>
+            </li>
+            <li>
+              <a href="content/posts/portfolio/portfolio05formularios.html">Portfolio 05 - Formularios</a>
             </li>
           </ul>
         </section>
@@ -104,23 +83,39 @@
     </main>
 
     <footer>
-    <p>Christian Comes · <time datetime="2026-10">octubre de 2026</time></p>
-    <figure itemscope itemtype="https://schema.org/ImageObject">
-        <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
-            <img itemprop="contentUrl" src="img/licencias/cc-by-nc-nd-88x31.png"
-                width="88" height="31"
-                alt="Licencia Creative Commons: atribución, no comercial y sin obras derivadas">
-        </a>
-        <meta itemprop="encodingFormat" content="image/png">
-        <meta itemprop="contentSize" content="1 KB">
-        <meta itemprop="width" content="88">
-        <meta itemprop="height" content="31">
-        <meta itemprop="creator" content="Creative Commons">
-        <meta itemprop="license" content="Sello oficial de Creative Commons (creativecommons.org)">
-        <figcaption>Salvo indicación contraria, este contenido se publica bajo licencia
-            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons
-            Atribución-NoComercial-SinDerivadas 4.0 Internacional</a>.</figcaption>
-    </figure>
+      <p>Christian Comes - octubre de 2026</p>
     </footer>
-  </body>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Portfolio y blog de Christian Comes",
+  "url": "https://christiancomes.github.io/Portfolio/",
+  "inLanguage": "es-ES",
+  "author": {
+    "@type": "Person",
+    "name": "Christian Comes"
+  },
+  "associatedMedia": [
+    {
+      "@type": "ImageObject",
+      "contentUrl": "img/forest-gump-wave.gif",
+      "name": "Forrest Gump saludando con la mano",
+      "encodingFormat": "image/gif",
+      "width": {
+        "@type": "QuantitativeValue",
+        "value": 498,
+        "unitText": "px"
+      },
+      "height": {
+        "@type": "QuantitativeValue",
+        "value": 249,
+        "unitText": "px"
+      },
+      "contentSize": "750 KB"
+    }
+  ]
+}
+  </script>
+</body>
 </html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bocetos de logo y favicon — Christian Comes</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        body {
+            margin: 0 auto;
+            max-width: 52rem;
+            padding: 1.5rem 1rem 4rem;
+            font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+            color: #000;
+            background: #fff;
+        }
+        h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+        h2 { font-size: 1.05rem; margin: 2.5rem 0 1rem; border-bottom: 2px solid #000; padding-bottom: .35rem; }
+        h3 { font-size: .95rem; margin: 0; }
+        p { line-height: 1.5; }
+        .aviso { border: 2px solid #000; padding: .75rem 1rem; margin: 1.5rem 0; }
+        .concepto { border: 2px solid #000; margin: 0 0 1.5rem; }
+        .cabecera {
+            display: flex; align-items: center; gap: .75rem;
+            padding: .6rem .9rem; border-bottom: 2px solid #000;
+        }
+        .muestras {
+            display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem;
+            padding: 1rem .9rem;
+        }
+        .muestra { text-align: center; }
+        .muestra span { display: block; font-size: .7rem; color: #555; margin-top: .35rem; }
+        .muestra img { display: block; margin: 0 auto; }
+
+        /* simulacro de pestaña de navegador */
+        .pestana {
+            display: inline-flex; align-items: center; gap: .4rem;
+            border: 2px solid #000; padding: .3rem .6rem; font-size: .78rem;
+            background: #fff;
+        }
+        .pestana img { display: block; }
+
+        .ficha { padding: .75rem .9rem; border-top: 2px solid #000; }
+        .ficha p { margin: 0 0 .5rem; }
+        .ficha p:last-child { margin: 0; }
+        .tesis { color: #333; }
+        .veredicto { font-weight: bold; }
+
+        table { border-collapse: collapse; width: 100%; font-size: .82rem; }
+        th, td { border: 2px solid #000; padding: .4rem .5rem; text-align: left; vertical-align: middle; }
+        th { background: #f0f0f0; }
+        td img { display: block; }
+
+        pre {
+            border: 2px solid #000; padding: .75rem; overflow-x: auto;
+            font-size: .78rem; line-height: 1.45; background: #f7f7f7;
+        }
+        code { font-family: inherit; }
+    </style>
+</head>
+<body>
+
+    <h1>Bocetos de logo y favicon</h1>
+    <p>Seis direcciones para la marca del sitio, dibujadas sobre el lenguaje visual que ya
+        usas: negro <code>#000</code>, blanco <code>#fff</code>, trazo de 2&nbsp;px, sin
+        degradados. Cada una sale en SVG vectorial y en PNG a 16, 32, 48 y 180&nbsp;px.</p>
+
+    <div class="aviso">
+        <p><strong>Esta carpeta es un borrador.</strong> GitHub Pages publica todo lo que
+            esté en la raíz del repositorio, así que <code>bocetos/</code> se vería en
+            <code>christiancomes.github.io/Portfolio/bocetos/</code> si lo subes. La página
+            lleva <code>noindex, nofollow</code>, pero sigue siendo visible. Para que no
+            llegue hay que añadir <code>bocetos/</code> a <code>.gitignore</code> tú a mano:
+            yo no puedo editar ese fichero sin tu orden con fecha y hora escrita en el chat.</p>
+    </div>
+
+    <h2>Los seis conceptos</h2>
+
+    <figure class="concepto">
+        <div class="cabecera">
+            <img src="png/01-48.png" width="48" height="48" alt="">
+            <h3>01 · Bloque con muesca</h3>
+        </div>
+        <div class="muestras">
+            <div class="muestra"><img src="png/01-180.png" width="180" height="180" alt="Concepto 01 a 180 px"><span>180</span></div>
+            <div class="muestra"><img src="png/01-48.png" width="48" height="48" alt="Concepto 01 a 48 px"><span>48</span></div>
+            <div class="muestra"><img src="png/01-32.png" width="32" height="32" alt="Concepto 01 a 32 px"><span>32</span></div>
+            <div class="muestra"><img src="png/01-16.png" width="16" height="16" alt="Concepto 01 a 16 px"><span>16</span></div>
+            <div class="muestra">
+                <div class="pestana"><img src="png/01-16.png" width="16" height="16" alt=""><span>Portfolio — Christian Comes</span></div>
+                <span>pestaña</span>
+            </div>
+        </div>
+        <figcaption class="ficha">
+            <p class="tesis">Cuadrado negro con una ranura abierta hacia la derecha. La «C»
+                hecha de macizo, sin curvas.</p>
+            <p class="veredicto">Es la única que aguanta 16&nbsp;px sin deformarse, y usa
+                exactamente el mismo trazo de 2&nbsp;px que los bordes del sitio.</p>
+        </figcaption>
+    </figure>
+
+    <figure class="concepto">
+        <div class="cabecera">
+            <img src="png/02-48.png" width="48" height="48" alt="">
+            <h3>02 · Anillo con corte</h3>
+        </div>
+        <div class="muestras">
+            <div class="muestra"><img src="png/02-180.png" width="180" height="180" alt="Concepto 02 a 180 px"><span>180</span></div>
+            <div class="muestra"><img src="png/02-48.png" width="48" height="48" alt="Concepto 02 a 48 px"><span>48</span></div>
+            <div class="muestra"><img src="png/02-32.png" width="32" height="32" alt="Concepto 02 a 32 px"><span>32</span></div>
+            <div class="muestra"><img src="png/02-16.png" width="16" height="16" alt="Concepto 02 a 16 px"><span>16</span></div>
+            <div class="muestra">
+                <div class="pestana"><img src="png/02-16.png" width="16" height="16" alt=""><span>Portfolio — Christian Comes</span></div>
+                <span>pestaña</span>
+            </div>
+        </div>
+        <figcaption class="ficha">
+            <p class="tesis">La «C» como arco de trazo grueso, con el hueco hacia la derecha.</p>
+            <p class="veredicto">Se lee antes que la 01 en tamaño grande. A 16&nbsp;px el hueco
+                se estrecha y a veces parece una O.</p>
+        </figcaption>
+    </figure>
+
+    <figure class="concepto">
+        <div class="cabecera">
+            <img src="png/03-48.png" width="48" height="48" alt="">
+            <h3>03 · Prompt de terminal</h3>
+        </div>
+        <div class="muestras">
+            <div class="muestra"><img src="png/03-180.png" width="180" height="180" alt="Concepto 03 a 180 px"><span>180</span></div>
+            <div class="muestra"><img src="png/03-48.png" width="48" height="48" alt="Concepto 03 a 48 px"><span>48</span></div>
+            <div class="muestra"><img src="png/03-32.png" width="32" height="32" alt="Concepto 03 a 32 px"><span>32</span></div>
+            <div class="muestra"><img src="png/03-16.png" width="16" height="16" alt="Concepto 03 a 16 px"><span>16</span></div>
+            <div class="muestra">
+                <div class="pestana"><img src="png/03-16.png" width="16" height="16" alt=""><span>Portfolio — Christian Comes</span></div>
+                <span>pestaña</span>
+            </div>
+        </div>
+        <figcaption class="ficha">
+            <p class="tesis">Chevón «&gt;» junto al bloque del cursor, lo que se ve al abrir una
+                consola.</p>
+            <p class="veredicto">La que más dice «sysadmin» sin escribirlo. A 16&nbsp;px el
+                chevón se afila, pero se sostiene.</p>
+        </figcaption>
+    </figure>
+
+    <figure class="concepto">
+        <div class="cabecera">
+            <img src="png/04-48.png" width="48" height="48" alt="">
+            <h3>04 · Ranura de rack</h3>
+        </div>
+        <div class="muestras">
+            <div class="muestra"><img src="png/04-180.png" width="180" height="180" alt="Concepto 04 a 180 px"><span>180</span></div>
+            <div class="muestra"><img src="png/04-48.png" width="48" height="48" alt="Concepto 04 a 48 px"><span>48</span></div>
+            <div class="muestra"><img src="png/04-32.png" width="32" height="32" alt="Concepto 04 a 32 px"><span>32</span></div>
+            <div class="muestra"><img src="png/04-16.png" width="16" height="16" alt="Concepto 04 a 16 px"><span>16</span></div>
+            <div class="muestra">
+                <div class="pestana"><img src="png/04-16.png" width="16" height="16" alt=""><span>Portfolio — Christian Comes</span></div>
+                <span>pestaña</span>
+            </div>
+        </div>
+        <figcaption class="ficha">
+            <p class="tesis">Un bastidor 1U: caja, testigo de estado y rejilla de ventilación.</p>
+            <p class="veredicto">La más concreta del homelab. A 16&nbsp;px la rejilla se llena
+                de moiré y convendría quitarla para ese tamaño.</p>
+        </figcaption>
+    </figure>
+
+    <figure class="concepto">
+        <div class="cabecera">
+            <img src="png/05-48.png" width="48" height="48" alt="">
+            <h3>05 · Corchetes con bloque</h3>
+        </div>
+        <div class="muestras">
+            <div class="muestra"><img src="png/05-180.png" width="180" height="180" alt="Concepto 05 a 180 px"><span>180</span></div>
+            <div class="muestra"><img src="png/05-48.png" width="48" height="48" alt="Concepto 05 a 48 px"><span>48</span></div>
+            <div class="muestra"><img src="png/05-32.png" width="32" height="32" alt="Concepto 05 a 32 px"><span>32</span></div>
+            <div class="muestra"><img src="png/05-16.png" width="16" height="16" alt="Concepto 05 a 16 px"><span>16</span></div>
+            <div class="muestra">
+                <div class="pestana"><img src="png/05-16.png" width="16" height="16" alt=""><span>Portfolio — Christian Comes</span></div>
+                <span>pestaña</span>
+            </div>
+        </div>
+        <figcaption class="ficha">
+            <p class="tesis">Menor y mayor envolviendo un cuadrado: «&lt;&nbsp;■&nbsp;&gt;», el
+                signo con el que se escribe una página.</p>
+            <p class="veredicto">Buena para la marca y regular de favicon: a 16&nbsp;px son tres
+                piezas repartidas entre dieciséis píxeles.</p>
+        </figcaption>
+    </figure>
+
+    <figure class="concepto">
+        <div class="cabecera">
+            <img src="png/06-48.png" width="48" height="48" alt="">
+            <h3>06 · Doble C entrelazado</h3>
+        </div>
+        <div class="muestras">
+            <div class="muestra"><img src="png/06-180.png" width="180" height="180" alt="Concepto 06 a 180 px"><span>180</span></div>
+            <div class="muestra"><img src="png/06-48.png" width="48" height="48" alt="Concepto 06 a 48 px"><span>48</span></div>
+            <div class="muestra"><img src="png/06-32.png" width="32" height="32" alt="Concepto 06 a 32 px"><span>32</span></div>
+            <div class="muestra"><img src="png/06-16.png" width="16" height="16" alt="Concepto 06 a 16 px"><span>16</span></div>
+            <div class="muestra">
+                <div class="pestana"><img src="png/06-16.png" width="16" height="16" alt=""><span>Portfolio — Christian Comes</span></div>
+                <span>pestaña</span>
+            </div>
+        </div>
+        <figcaption class="ficha">
+            <p class="tesis">Las iniciales Christian Comes como dos arcos que se pisan.</p>
+            <p class="veredicto">Es la marca de nombre, no la de favicon. A 16&nbsp;px los dos
+                arcos se funden en una mancha.</p>
+        </figcaption>
+    </figure>
+
+    <h2>Cómo se comportan a 16 px</h2>
+    <p>El favicon se ve casi siempre a 16&nbsp;px, no a 180. Esta tabla es la que importa al
+        decidir.</p>
+    <table>
+        <thead>
+            <tr><th>Concepto</th><th>16 px</th><th>32 px</th><th>180 px</th><th>Veredicto</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>01 · Bloque con muesca</td><td><img src="png/01-16.png" width="16" height="16" alt="16 px"></td><td><img src="png/01-32.png" width="32" height="32" alt="32 px"></td><td><img src="png/01-48.png" width="48" height="48" alt="48 px"></td><td>Aguanta los tres tamaños</td></tr>
+            <tr><td>02 · Anillo con corte</td><td><img src="png/02-16.png" width="16" height="16" alt="16 px"></td><td><img src="png/02-32.png" width="32" height="32" alt="32 px"></td><td><img src="png/02-48.png" width="48" height="48" alt="48 px"></td><td>Aguanta; el hueco se cierra algo</td></tr>
+            <tr><td>03 · Prompt de terminal</td><td><img src="png/03-16.png" width="16" height="16" alt="16 px"></td><td><img src="png/03-32.png" width="32" height="32" alt="32 px"></td><td><img src="png/03-48.png" width="48" height="48" alt="48 px"></td><td>Aguanta; el chevón se afila</td></tr>
+            <tr><td>04 · Ranura de rack</td><td><img src="png/04-16.png" width="16" height="16" alt="16 px"></td><td><img src="png/04-32.png" width="32" height="32" alt="32 px"></td><td><img src="png/04-48.png" width="48" height="48" alt="48 px"></td><td>Necesita versión simplificada a 16</td></tr>
+            <tr><td>05 · Corchetes</td><td><img src="png/05-16.png" width="16" height="16" alt="16 px"></td><td><img src="png/05-32.png" width="32" height="32" alt="32 px"></td><td><img src="png/05-48.png" width="48" height="48" alt="48 px"></td><td>Muy apretado a 16</td></tr>
+            <tr><td>06 · Doble C</td><td><img src="png/06-16.png" width="16" height="16" alt="16 px"></td><td><img src="png/06-32.png" width="32" height="32" alt="32 px"></td><td><img src="png/06-48.png" width="48" height="48" alt="48 px"></td><td>No funciona a 16 px</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Si eliges uno, así se conecta</h2>
+    <p>El SVG sirve como favicon moderno y los PNG cubren los navegadores antiguos y el icono
+        de pantalla de inicio de iOS. Va dentro de <code>&lt;head&gt;</code>, antes de
+        <code>&lt;/head&gt;</code>.</p>
+    <pre><code>&lt;link rel="icon" href="favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"&gt;
+&lt;link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png"&gt;
+&lt;link rel="apple-touch-icon" href="apple-touch-icon.png"&gt;</code></pre>
+    <p>Los ficheros se copiarían a la raíz del sitio, junto a <code>index.html</code>, porque
+        los <code>href</code> son relativos al documento que los enlaza: al estar en las 20
+        páginas, incluidas las de <code>content/</code>, necesitan ruta absoluta
+        (<code>/Portfolio/favicon.svg</code>) o copia del fichero en cada subcarpeta.</p>
+
+    <h2>Qué decidir</h2>
+    <p>Hay dos elecciones que son independientes entre sí:</p>
+    <p><strong>El favicon.</strong> La 01 es la más segura y la 03 es la que mejor cuenta qué
+        haces. Las otras cuatro fallan en algo a 16&nbsp;px.</p>
+    <p><strong>El logo.</strong> El favicon resuelve la pestaña, pero no la cabecera del sitio.
+        Para eso sirven la 05 y la 06, que sí se leen en grande y que ahora mismo no tienen dónde
+        vivir porque tu cabecera es texto (<code>&lt;p&gt;Christian Comes - Contacto&lt;/p&gt;</code>).
+        Meter un logotipo ahí cambia la estructura de las 20 páginas, así que conviene decidirlo
+        aparte.</p>
+
+</body>
+</html>

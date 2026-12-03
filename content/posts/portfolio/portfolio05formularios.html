@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="La práctica de formularios del tema 4: estructura semántica, validación nativa, ocho casos de prueba, la diferencia entre validación de cliente y de servidor y el registro de uso de IA.">
+    <meta name="author" content="Christian Comes">
+    <meta property="og:title" content="Portfolio 05 - Formularios">
+    <meta property="og:description" content="Estructura semántica, validación nativa, ocho casos de prueba y la diferencia entre cliente y servidor: la práctica de formularios contada con capturas y código.">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:url" content="https://christiancomes.github.io/Portfolio/content/posts/portfolio/portfolio05formularios.html">
+    <meta property="og:image" content="https://christiancomes.github.io/Portfolio/img/portfolio05/caso01_obligatorios.jpg">
+    <title>Portfolio 05 - Formularios</title>
+</head>
+
+<body>
+        <a href="#contenido">Saltar al contenido</a>
+<header>
+        <p>Portfolio 05 - Formularios</p>
+<nav aria-label="Navegación principal">
+  <a href="../../../index.html">Inicio</a>
+  <a href="../../../sobremi.html">Sobre mí</a>
+  <a href="../../../contacto.html">Contacto</a>
+  <a href="../../../proyectos.html">Proyectos</a>
+  <a href="../nucster/inventario.html">Inventario de Nucster</a>
+  <a href="../../../cv-es.html">CV</a>
+</nav>
+    </header>
+    <main id="contenido">
+        <article id="portfolio05" data-estado="revision">
+            <header>
+                <h1>Portfolio 05 - Formularios: un contrato que se puede probar</h1>
+                <p>Un formulario no son cajas: es lo que aceptas y lo que rechazas, dicho de forma que
+                    quien escribe lo entienda. La práctica pedía un formulario usable, cinco casos de
+                    prueba y justificar cada regla. Terminé con ocho casos y una lista de cosas que el
+                    HTML no puede hacer solo.</p>
+            </header>
+
+            <section aria-labelledby="reto">
+                <h2 id="reto">1. El reto: decidir qué datos merecen la pena</h2>
+                <p>El formulario vive en <a href="../../../contacto.html">contacto.html</a>. Quince controles
+                    en cuatro grupos: datos de contacto, método de respuesta, detalles del mensaje (con los temas
+                    anidados) y adjuntos con consentimientos.
+                    Cada campo tiene una razón, y las razones están en
+                    <code>docs/formulario_decisiones.md</code>. Mi favorita: el mensaje pide mínimo 140
+                    caracteres porque un «hola» no me da nada que leer.</p>
+            </section>
+
+            <section aria-labelledby="estructura">
+                <h2 id="estructura">2. Estructura: etiquetar antes de validar</h2>
+                <p>Sin <code>label</code> no hay formulario accesible, solo cajas con texto al lado. Cada
+                    control lleva su etiqueta enlazada por <code>for</code> y su texto de ayuda enlazado por
+                    <code>aria-describedby</code>, que además de leerse en alto queda visible para todos.</p>
+<pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Datos de contacto&lt;/legend&gt;
+
+  &lt;label for="email"&gt;Email *&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required
+         aria-describedby="email-help"&gt;
+  &lt;span id="email-help"&gt;Formato: nombre@dominio. Es la vía de respuesta.&lt;/span&gt;
+&lt;/fieldset&gt;</code></pre>
+                <p>El <code>id</code> enlaza la etiqueta; el <code>name</code> es lo que viaja al servidor.
+                    Confundirlos es el error clásico: el campo se ve relleno y el servidor no recibe nada.
+                    El <code>fieldset</code> con su <code>legend</code> agrupa y da contexto: un lector de
+                    pantalla anuncia el grupo antes de cada campo.</p>
+            </section>
+
+            <section aria-labelledby="validacion">
+                <h2 id="validacion">3. Validación nativa: gratis, en el idioma del navegador</h2>
+                <p>El navegador valida sin JavaScript si le das los atributos correctos. Cada regla del
+                    formulario tiene su atributo:</p>
+<pre><code>&lt;input type="tel" id="telefono" name="telefono"
+       pattern="^\+34 [0-9]{3} [0-9]{3} [0-9]{3}$"&gt;
+
+&lt;input type="date" id="fecha" name="fecha" required
+       min="1937-11-17" max="2008-11-17"&gt;
+
+&lt;textarea id="mensaje" name="mensaje" required
+          minlength="140" maxlength="1000"&gt;&lt;/textarea&gt;</code></pre>
+                <p>El <code>pattern</code> del teléfono solo admite el formato +34 con espacios; la fecha
+                    solo admite a quien tenga entre 18 y 89 años en noviembre de 2026 (son fechas fijas, no
+                    se recalculan solas); el mensaje exige 140 caracteres como mínimo. Todo eso lo comprueba
+                    el navegador antes de enviar, y el mensaje de error sale traducido sin que yo escriba una
+                    línea de validación.</p>
+            </section>
+
+            <section aria-labelledby="casos">
+                <h2 id="casos">4. Ocho casos de prueba, cinco capturas aquí</h2>
+                <p>La rúbrica pedía cinco casos entre válidos e inválidos. Ejecuté ocho y guardé la captura
+                    de cada uno en <code>evidencias/Q5/caso_de_prueba/</code>. La tabla resume qué probé y
+                    qué pasó; debajo van cinco de las capturas, las que mejor enseñan el mensaje del
+                    navegador:</p>
+                <table>
+                    <caption>Casos de prueba ejecutados en el formulario de contacto</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Caso</th>
+                            <th scope="col">Entrada</th>
+                            <th scope="col">Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">1. Solo obligatorios</th>
+                            <td>Campos requeridos bien rellenos</td>
+                            <td>Acepta el envío y pasa a <code>gracias.html</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2. Email vacío</th>
+                            <td>Email en blanco</td>
+                            <td>Rechaza: «completa este campo»</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3. Email sin arroba</th>
+                            <td>Texto sin @</td>
+                            <td>Rechaza por formato</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">4. Teléfono sin +34</th>
+                            <td>Cifras sin prefijo</td>
+                            <td>Rechaza por patrón</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">5. Menor de edad</th>
+                            <td>Fecha posterior al límite</td>
+                            <td>El calendario ni permite elegirla</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">6. Sin método de respuesta</th>
+                            <td>Radios sin marcar</td>
+                            <td>Rechaza: «selecciona una de estas opciones»</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">7. Mensaje corto</th>
+                            <td>Menos de 140 caracteres</td>
+                            <td>Rechaza por longitud</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">8. Sin consentimiento</th>
+                            <td>Casilla de privacidad vacía</td>
+                            <td>Rechaza: «selecciona esta casilla si quieres continuar»</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <figure>
+                    <img src="../../../img/portfolio05/caso02_email_vacio.jpg" width="1058" height="747"
+                         alt="Formulario de contacto con el campo de email vacío y el globo del navegador indicando que hay que completarlo."
+                         srcset="../../../img/portfolio05/caso02_email_vacio-480w.jpg 480w, ../../../img/portfolio05/caso02_email_vacio-720w.jpg 720w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>Caso 2: el navegador bloquea el envío con el globo «Completa este campo» sobre el
+                        email vacío.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../../img/portfolio05/caso03_email_formato.jpg" width="1058" height="747"
+                         alt="Formulario con un email sin arroba y el aviso del navegador sobre el formato incompleto."
+                         srcset="../../../img/portfolio05/caso03_email_formato-480w.jpg 480w, ../../../img/portfolio05/caso03_email_formato-720w.jpg 720w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>Caso 3: <code>type="email"</code> detecta que falta la arroba.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../../img/portfolio05/caso06_metodo.jpg" width="1058" height="749"
+                         alt="Formulario con los dos botones de método de respuesta sin marcar y el aviso de que hay que elegir uno."
+                         srcset="../../../img/portfolio05/caso06_metodo-480w.jpg 480w, ../../../img/portfolio05/caso06_metodo-720w.jpg 720w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>Caso 6: los radios comparten <code>name</code> y el <code>required</code> exige elegir uno.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../../img/portfolio05/caso08_privacidad.jpg" width="1058" height="749"
+                         alt="Formulario con la casilla de consentimiento de privacidad sin marcar y el aviso de que es obligatoria."
+                         srcset="../../../img/portfolio05/caso08_privacidad-480w.jpg 480w, ../../../img/portfolio05/caso08_privacidad-720w.jpg 720w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>Caso 8: sin consentimiento no hay envío, y el navegador lo dice.</figcaption>
+                </figure>
+            </section>
+
+            <section aria-labelledby="cliente">
+                <h2 id="cliente">5. Cliente contra servidor: dos trabajos distintos</h2>
+                <p>La validación del navegador es comodidad: avisa antes de enviar y ahorra un viaje. No es
+                    seguridad. Cualquiera abre las herramientas de desarrollo y cambia el valor de un
+                    campo o envía la petición con otra herramienta. Por eso el servidor repite las reglas y
+                    añade las que el cliente no puede hacer: comprobar duplicados en una base de datos,
+                    recalcular la edad con su reloj y validar la coherencia entre campos.</p>
+                <p>El mejor ejemplo es el método de respuesta: si alguien elige «teléfono» y deja el
+                    teléfono vacío, el HTML no puede reaccionar. Esa regla cruzada necesita servidor. La
+                    tabla completa está en <code>docs/tabla_requisito_formulario.md</code>, con la columna
+                    de servidor marcada como prevista, porque hoy no hay backend que probar.</p>
+                <p>Y una lección que me llevé por delante: creía que <code>post</code> cifraba los datos.
+                    No. <code>post</code> los mete en el cuerpo de la petición, donde no se ven en la URL ni
+                    en el historial, pero el cifrado lo pone HTTPS. En GitHub Pages el sitio viaja cifrado;
+                    lo que falta es el servidor que reciba.</p>
+                <figure>
+                    <img src="../../../img/portfolio05/caso05_menor_edad.jpg" width="1058" height="913"
+                         alt="Selector de fecha del formulario abierto en el mes de noviembre de 2008, con las fechas posteriores al límite deshabilitadas."
+                         srcset="../../../img/portfolio05/caso05_menor_edad-480w.jpg 480w, ../../../img/portfolio05/caso05_menor_edad-720w.jpg 720w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>Caso 5: <code>max</code> en la fecha. El navegador no deja ni elegir la fecha prohibida.</figcaption>
+                </figure>
+            </section>
+
+            <section aria-labelledby="ia">
+                <h2 id="ia">6. La parte de la IA, contada sin adornos</h2>
+                <p>Trabajé con un agente de IA y lo dejé registrado en
+                    <code>evidencias/Q5/evidencia_ia.md</code>. Hizo lo que hace bien: proponer la
+                    estructura, revisar el HTML y detectar erratas. También hizo lo que no debe: escribió
+                    un formulario entero de golpe sin que yo entendiera cada línea. Lo paramos y pasamos a
+                    un método más lento: el agente explica, yo decido y escribo.</p>
+                <p>Dos correcciones que el agente me hizo y que quedan en el registro: que
+                    <code>post</code> no cifra nada y que el guion del profesor traía un
+                    <code>pattern</code> de teléfono con un carácter de más. Y una corrección al revés: el
+                    agente escribió un servidor local para guardar los envíos y lo retiré, porque el
+                    servidor web se montará más adelante en el clúster. Nada quedó en el proyecto sin pasar
+                    por mi revisión.</p>
+            </section>
+
+            <section aria-labelledby="w3c">
+                <h2 id="w3c">7. El validador, otra vez en verde</h2>
+                <p>El formulario pasa el Nu Html Checker sin errores ni avisos. La captura está en
+                    <code>evidencias/Q5/</code>. Los campos, los grupos y los textos de ayuda no añaden
+                    ruido al validador, que era la duda: sospechaba que <code>aria-describedby</code> con
+                    <code>span</code> daría algún aviso. No.</p>
+                <figure>
+                    <img src="../../../img/portfolio05/w3c_contacto.jpg" width="833" height="526"
+                         alt="Informe del validador W3C del formulario de contacto con el mensaje de que no hay errores ni avisos."
+                         srcset="../../../img/portfolio05/w3c_contacto-480w.jpg 480w, ../../../img/portfolio05/w3c_contacto-720w.jpg 720w"
+                         sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                    <figcaption>El formulario de contacto, validado: cero errores y cero avisos.</figcaption>
+                </figure>
+            </section>
+
+            <section aria-labelledby="serie">
+                <h2 id="serie">Serie: elaboración del sitio</h2>
+                <ul>
+                    <li><a href="portfolio01planificacion.html">Portfolio 01 - Planificación</a></li>
+                    <li><a href="portfolio02construccion.html">Portfolio 02 - Construcción</a></li>
+                    <li><a href="portfolio03validacion.html">Portfolio 03 - Validación y accesibilidad</a></li>
+                    <li><a href="portfolio04tablasgaleria.html">Portfolio 04 - Tablas y galería</a></li>
+                    <li><a href="portfolio05formularios.html" aria-current="page">Portfolio 05 - Formularios (esta entrada)</a></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+    <footer>
+        <p>Christian Comes - noviembre de 2026</p>
+    </footer>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Portfolio 05 - Formularios: un contrato que se puede probar",
+      "url": "https://christiancomes.github.io/Portfolio/content/posts/portfolio/portfolio05formularios.html",
+      "inLanguage": "es-ES",
+      "author": { "@type": "Person", "name": "Christian Comes" },
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "associatedMedia": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio05/caso02_email_vacio.jpg",
+          "name": "Formulario con el campo de email vacío y el aviso del navegador.",
+          "width": { "@type": "QuantitativeValue", "value": 1058, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 747, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio05/caso03_email_formato.jpg",
+          "name": "Formulario con un email sin arroba y el aviso de formato.",
+          "width": { "@type": "QuantitativeValue", "value": 1058, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 747, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio05/caso05_menor_edad.jpg",
+          "name": "Selector de fecha con las fechas posteriores al límite deshabilitadas.",
+          "width": { "@type": "QuantitativeValue", "value": 1058, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 913, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio05/caso06_metodo.jpg",
+          "name": "Formulario con los radios de método de respuesta sin marcar.",
+          "width": { "@type": "QuantitativeValue", "value": 1058, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 749, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio05/caso08_privacidad.jpg",
+          "name": "Formulario con la casilla de privacidad sin marcar.",
+          "width": { "@type": "QuantitativeValue", "value": 1058, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 749, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio05/w3c_contacto.jpg",
+          "name": "Informe del validador W3C del formulario de contacto.",
+          "width": { "@type": "QuantitativeValue", "value": 833, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 526, "unitText": "px" }
+        }
+      ]
+    }
+    </script>
+</body>
+</html>
